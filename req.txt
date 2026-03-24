@@ -1,0 +1,12 @@
+torch>=2.0
+torchvision
+Pillow
+opencv-python
+numpy
+scikit-image
+matplotlib
+tqdm
+fastapi
+uvicorn
+python-multipart
+streamlit
