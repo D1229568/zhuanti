@@ -20,17 +20,18 @@ DATA_DIR   = 'data/train'
 WM_BITS    = 64
 BATCH_SIZE = 8
 EPOCHS     = 50
-LR         = 1e-3
+LR         = 1e-4
 DEVICE     = 'cuda' if torch.cuda.is_available() else 'cpu'
 SAVE_PATH  = 'checkpoints'
-RESUME     = False   # ← True = lanjut dari checkpoint, False = mulai ulang
+RESUME     = True   # ← True = lanjut dari checkpoint, False = mulai ulang
 os.makedirs(SAVE_PATH, exist_ok=True)
 
 # ── Model ─────────────────────────────────────────────
 encoder     = HiDDeNEncoder(wm_bits=WM_BITS).to(DEVICE)
 decoder     = HiDDeNDecoder(wm_bits=WM_BITS).to(DEVICE)
 noise_layer = SemiFragileNoiseLayer()
-criterion  = HiDDeNLoss(lambda_image=0.7, lambda_wm=10.0, lambda_frag=0.0)
+criterion   = HiDDeNLoss(lambda_image=0.5, lambda_wm=5.0, lambda_frag=0.3)
+
 optimizer = torch.optim.Adam(
     list(encoder.parameters()) + list(decoder.parameters()),
     lr=LR, weight_decay=1e-5
